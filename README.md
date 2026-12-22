@@ -2,7 +2,7 @@
 
 This repository provides the **single-graph implementation of All2One-GAD**, including the pipeline for unified **node-level** and **edge-level** anomaly detection.
 
-The currently released code is a partial technical route extracted from the complete implementation. The complete source code of All2One-GAD, supporting unified node-level, edge-level, and graph-level anomaly detection, will be publicly released upon acceptance of the manuscript.
+**The currently released code is a partial technical route extracted from the complete implementation. The complete source code of All2One-GAD, supporting unified node-level, edge-level, and graph-level anomaly detection, will be publicly released upon acceptance of the manuscript.**
 
 ## Overview
 
