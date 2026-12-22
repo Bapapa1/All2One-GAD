@@ -1,0 +1,4 @@
+timestamp,dataset,student_name,score_init,lr,epochs,times,patience,lamaT,lamaD,temperature,dropout,hidden_dim,T_edge_avg,T_edge_std,MSD_edge_avg,MSD_edge_std,T_node_avg,T_node_std,MSD_node_avg,MSD_node_std
+2026-12-22 15:54:37,weibo,BWGNN,0.5,0.01,400,1,100,0.5,0.8,1.0,0.5,32,0.9875,nan,0.9911,nan,0.9706,nan,0.9891,nan
+2026-12-22 14:39:50,weibo,BWGNN,0.5,0.01,400,1,100,0.5,0.8,1.0,0.5,32,0.9683,nan,0.9685,nan,0.9748,nan,0.9845,nan
+2026-12-22 14:41:42,weibo,BWGNN,0.5,0.01,400,1,100,0.5,0.8,1.0,0.5,32,0.9516,nan,0.9804,nan,0.9690,nan,0.9872,nan
