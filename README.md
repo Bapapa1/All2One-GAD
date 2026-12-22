@@ -2,7 +2,7 @@
 
 This repository provides the **single-graph implementation of All2One-GAD**, including the pipeline for unified **node-level** and **edge-level** anomaly detection.
 
-**The currently released code is a partial technical route extracted from the complete implementation. The complete source code of All2One-GAD, supporting unified node-level, edge-level, and graph-level anomaly detection, will be publicly released upon acceptance of the manuscript.**
+**The currently released code is a partial technical route extracted from the complete implementation.** The complete source code of All2One-GAD, supporting unified node-level, edge-level, and graph-level anomaly detection, will be publicly released upon acceptance of the manuscript.
 
 ## Overview
 
@@ -143,21 +143,29 @@ If you use this code, please cite the All2One-GAD paper. The bibliographic infor
 
 ```text
 .
-├── main.py                      # training and evaluation entry point
-├── load_CP.py                   # load released checkpoints and evaluate
-├── requirements.txt
-├── run_sweep.sh                 # sweep datasets, students, seeds, and hyperparameters
+├── main.py                      # train teachers and the student, then evaluate
+├── load_CP.py                   # load released checkpoints and print AUROC
+├── requirements.txt             # Python package dependencies
+├── run_sweep.sh                 # sweep datasets, students, seeds, score_init, and dropout
 ├── Dataset/
-│   ├── dataset_process.py       # dataset loading and edge-label generation
-│   ├── ori/                     # raw DGL graphs
-│   └── Process/                 # cached graphs with edge anomaly labels
+│   ├── dataset_process.py       # load graphs and generate edge anomaly labels
+│   ├── ori/                     # raw DGL graphs, including reddit and weibo
+│   └── Process/                 # cached graphs with generated edge labels
 ├── Models/
-│   ├── Node_Level/              # node teachers and student backbones
-│   ├── Edge_Level/              # edge teachers
-│   └── MSD/                     # unified student model
+│   ├── Node_Level/
+│   │   ├── BWGNN.py             # node-level BWGNN teacher
+│   │   ├── GCN.py               # GCN student backbone
+│   │   └── UA2.py               # node-level UA2 teacher and student backbone
+│   ├── Edge_Level/
+│   │   ├── BWGNN.py             # edge-level BWGNN teacher
+│   │   └── UA2.py               # edge-level UA2 teacher
+│   └── MSD/
+│       ├── backbone.py          # BWGNN backbone used by the student
+│       └── MSDGNN.py            # unified student for node and edge detection
 ├── Utiles/
-│   ├── Teachers_Train.py        # teacher training and checkpoint reuse
-│   ├── MSD_Train.py             # student training and testing
-│   └── tools.py
+│   ├── Teachers_Train.py        # train, reuse, and test node and edge teachers
+│   ├── MSD_Train.py             # train and test the student model
+│   ├── tools.py                 # set random seeds
+│   └── unKnn.py                 # kNN graph construction for UA2
 └── Results/                     # released checkpoints and result tables
 ```
